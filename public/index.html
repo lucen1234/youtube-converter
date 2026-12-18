@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1116">
+  <title>YouTube-Konverter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="head">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+          <path d="M9 7.5v9l7.5-4.5L9 7.5z" fill="#fff"/>
+        </svg>
+      </div>
+      <div>
+        <h1>YouTube-Konverter</h1>
+        <p class="sub">Läuft lokal auf deinem Gerät</p>
+      </div>
+    </header>
+
+    <div class="badges">
+      <span class="badge" id="badge-ytdlp"><i class="dot"></i><span>yt-dlp: prüfe …</span></span>
+      <span class="badge" id="badge-ffmpeg"><i class="dot"></i><span>ffmpeg: prüfe …</span></span>
+    </div>
+
+    <form id="form" class="card" autocomplete="off">
+      <label class="label" for="url">Link zum Video</label>
+      <div class="input-row">
+        <input id="url" name="url" type="text" inputmode="url" spellcheck="false"
+               placeholder="https://www.youtube.com/watch?v=…" required>
+        <button type="button" id="paste" class="btn ghost" title="Link aus der Zwischenablage einfügen">Einfügen</button>
+      </div>
+
+      <div class="seg" role="tablist" aria-label="Format" id="mode">
+        <button type="button" role="tab" data-mode="video" class="active" aria-selected="true">Video</button>
+        <button type="button" role="tab" data-mode="audio" aria-selected="false">Nur Audio</button>
+      </div>
+
+      <div id="quality-row">
+        <label class="label" for="quality">Qualität</label>
+        <select id="quality">
+          <option value="best">Beste verfügbare</option>
+          <option value="1080">1080p</option>
+          <option value="720">720p</option>
+          <option value="480">480p</option>
+          <option value="360">360p</option>
+        </select>
+      </div>
+
+      <button type="submit" id="submit" class="btn primary">Konvertieren</button>
+      <p class="hint" id="hint"></p>
+    </form>
+
+    <section id="progress" class="card hidden" aria-live="polite">
+      <div class="prog-head">
+        <span id="stage">Starte …</span>
+        <span id="percent">0 %</span>
+      </div>
+      <div class="bar"><div class="fill" id="fill"></div></div>
+      <div class="prog-meta" id="meta"></div>
+    </section>
+
+    <section id="result" class="card hidden" aria-live="polite">
+      <div class="ok">✓ Fertig</div>
+      <div class="file" id="file-name"></div>
+      <a id="download" class="btn primary big" href="#" download>Herunterladen</a>
+    </section>
+
+    <section id="error" class="card error hidden" aria-live="assertive"></section>
+
+    <footer class="foot">
+      Nur für eigene Inhalte oder Nutzung, die erlaubt ist. · Läuft nur auf diesem Gerät.
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
